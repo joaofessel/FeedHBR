@@ -15,7 +15,6 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-AUTH_USER_MODEL = 'hbr.User'
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -25,7 +24,13 @@ SECRET_KEY = 'django-insecure-%(msf-k+gn!pl(s*60guv)tgc3%_341^!25p5+w+_nj(5_cgh)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+
+AUTH_USER_MODEL = 'hbr.User'
+
+CORS_ALLOWED_ORIGINS = [
+    'http://127.0.0.1:5500', # ip do frontt
+]
 
 
 # Application definition
@@ -38,11 +43,16 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'hbr'
+    'hbr',
+    'corsheaders',
 
 ]
 
 MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware', # cors
+    'corsheaders.middleware.CorsMiddleware', # cors
+    'django.contrib.sessions.middleware.SessionMiddleware', # cors
+    'django.middleware.common.CommonMiddleware', # cors
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',

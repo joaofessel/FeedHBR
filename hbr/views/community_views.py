@@ -1,10 +1,7 @@
 from rest_framework import mixins, viewsets, status
 from rest_framework.response import Response
 
-from django.contrib.admin import action
-from django.shortcuts import redirect, render,get_object_or_404
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
 
 
@@ -14,9 +11,8 @@ from rest_framework.permissions import (IsAuthenticatedOrReadOnly,)
 
 
 from hbr.serializers import CommunitySerializer
-from .forms import CommunityForm
-from .models import Community
-from .permissions import IsOwnerOrReadOnly
+from hbr.models import Community
+from hbr.permissions import IsOwnerOrReadOnly
 
 
 # funçoes de comunidade

@@ -17,17 +17,22 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from hbr.views import CommunityDeleteViewSet, CommunityViewSet,saudacao
+from hbr.views import CommunityDeleteViewSet,CommunityViewSet,saudacao, UserViewSet
 
 
 router = DefaultRouter()
+
+# Community
 router.register("communities", CommunityViewSet, basename='community')
 router.register("communities/delete", CommunityDeleteViewSet, basename='community-delete')
+
+# User
+router.register("users", UserViewSet, basename='user')
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/ola/", saudacao),
     path("api/", include(router.urls)),
-    path("api/auth/", include('rest_framework.urls', namespace='rest_framework')),  # Adicione esta linha para habilitar a autenticação
+    path("api/auth/", include('rest_framework.urls', namespace='rest_framework')),
 
 ]

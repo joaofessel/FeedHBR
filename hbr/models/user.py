@@ -11,6 +11,7 @@ class User(AbstractUser):
     telephone = models.CharField(
         max_length=20,
         null=True,
+        blank=True,
         unique=True
     )
     
