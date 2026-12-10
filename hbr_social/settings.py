@@ -28,9 +28,7 @@ ALLOWED_HOSTS = ['*']
 
 AUTH_USER_MODEL = 'hbr.User'
 
-CORS_ALLOWED_ORIGINS = [
-    'http://127.0.0.1:5500', # ip do frontt
-]
+CORS_ALLOWED_ALL_ORIGINS = True
 
 
 # Application definition
@@ -49,8 +47,8 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware', # cors
     'corsheaders.middleware.CorsMiddleware', # cors
+    'django.middleware.security.SecurityMiddleware', # cors
     'django.contrib.sessions.middleware.SessionMiddleware', # cors
     'django.middleware.common.CommonMiddleware', # cors
     'django.middleware.security.SecurityMiddleware',

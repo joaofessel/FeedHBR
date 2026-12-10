@@ -4,15 +4,16 @@ from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
 
-
+from rest_framework.views import APIView
 from rest_framework import viewsets
 from rest_framework.authentication import (BasicAuthentication, SessionAuthentication,)
-from rest_framework.permissions import (IsAuthenticatedOrReadOnly,)
+from rest_framework.permissions import (IsAuthenticated, IsAuthenticatedOrReadOnly,)
 
 
 from hbr.serializers import CommunitySerializer
 from hbr.models import Community
 from hbr.permissions import IsOwnerOrReadOnly
+
 
 
 # funçoes de comunidade
@@ -26,6 +27,7 @@ class CommunityViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
 
 class CommunityDeleteViewSet(mixins.ListModelMixin,mixins.DestroyModelMixin,viewsets.GenericViewSet):
     queryset = Community.objects.all()
@@ -70,3 +72,34 @@ def saudacao(request):
     return JsonResponse({"mensagem": "Olá, cliente!","servico": "catalogo"})
 
 
+class CommunityJoinViewSet(CommunityViewSet):
+    # GET api/communities/join/<id>/  -> usuário logado entra na comunidade
+    def retrieve(self, request, *args, **kwargs):
+        comunidade = get_object_or_404(Community, pk=kwargs.get("pk"))
+
+        if not comunidade.active:
+            return Response({"erro": "Esta comunidade está inativa."},
+                            status=status.HTTP_400_BAD_REQUEST)
+
+        if comunidade.members.filter(pk=request.user.pk).exists():
+            return Response({"erro": "Você já participa desta comunidade."},
+                            status=status.HTTP_409_CONFLICT)
+
+        comunidade.members.add(request.user)
+        return Response({"mensagem": f"Você entrou na comunidade '{comunidade.name}'.",
+                         **self.get_serializer(comunidade).data},
+                        status=status.HTTP_200_OK)
+
+class CommunityLeaveViewSet(CommunityViewSet, mixins.DestroyModelMixin):
+
+    def retrieve(self, request, *args, **kwargs):
+        comunidade = get_object_or_404(Community, pk=kwargs.get("pk"))
+
+        if not comunidade.members.filter(pk=request.user.pk).exists():
+            return Response({"erro": "Você não participa desta comunidade."},
+                            status=status.HTTP_400_BAD_REQUEST)
+
+        comunidade.members.remove(request.user)
+        return Response({"mensagem": f"Você saiu da comunidade '{comunidade.name}'.",
+                         **self.get_serializer(comunidade).data},
+                        status=status.HTTP_200_OK)

@@ -17,7 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from hbr.views import CommunityDeleteViewSet,CommunityViewSet,saudacao, UserViewSet
+
+from hbr.views import CommunityDeleteViewSet, CommunityViewSet,saudacao,UserViewSet,CommunityJoinViewSet, CommunityLeaveViewSet
+
 
 
 router = DefaultRouter()
@@ -25,6 +27,8 @@ router = DefaultRouter()
 # Community
 router.register("communities", CommunityViewSet, basename='community')
 router.register("communities/delete", CommunityDeleteViewSet, basename='community-delete')
+router.register("communities/join", CommunityJoinViewSet, basename='community-join')
+router.register("communities/leave", CommunityLeaveViewSet, basename="community-leave")
 
 # User
 router.register("users", UserViewSet, basename='user')
