@@ -19,7 +19,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from hbr.views import CommunityDeleteViewSet, CommunityViewSet,saudacao,UserViewSet,CommunityJoinViewSet, CommunityLeaveViewSet
-
+from hbr.views import CommentViewSet, CriarComentarioViewSet, CriarRespostaComentarioViewSet, ExcluirComentarioViewSet
 
 
 router = DefaultRouter()
@@ -29,6 +29,12 @@ router.register("communities", CommunityViewSet, basename='community')
 router.register("communities/delete", CommunityDeleteViewSet, basename='community-delete')
 router.register("communities/join", CommunityJoinViewSet, basename='community-join')
 router.register("communities/leave", CommunityLeaveViewSet, basename="community-leave")
+
+#Comments
+router.register("comentarios/post", CommentViewSet, basename="comentarios-post")
+router.register("comentarios", CriarComentarioViewSet, basename="comentarios-criar")
+router.register("comentarios/resposta", CriarRespostaComentarioViewSet, basename="comentarios-resposta")
+router.register("comentarios/excluir", ExcluirComentarioViewSet, basename="comentarios-excluir")
 
 # User
 router.register("users", UserViewSet, basename='user')
