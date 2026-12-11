@@ -4,7 +4,7 @@ from django.db import models
 
 class Community(models.Model):
     name = models.CharField(max_length=255)
-    active = models.BooleanField(default=True)
+    
     owner = models.ForeignKey(
         User, on_delete=models.CASCADE,
         related_name='owned_communities'
@@ -17,6 +17,6 @@ class Community(models.Model):
     )
     
     def __str__(self):
-        return f'Comunidade(Nome: {self.name}, Id: {self.id}, Ativo: {self.active})'
+        return f'Comunidade(Nome: {self.name}, Id: {self.id}, Ativo: {self.is_active})'
 
     

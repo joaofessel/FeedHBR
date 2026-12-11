@@ -15,9 +15,11 @@ class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.order_by('id')
     serializer_class = UserSerializer
     authentication_classes = [
-        BasicAuthentication, SessionAuthentication
+        SessionAuthentication
     ]
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [
+        IsAuthenticatedOrReadOnly
+    ]
 
 
     def get_queryset(self):
