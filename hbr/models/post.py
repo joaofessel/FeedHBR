@@ -14,7 +14,9 @@ class Post(models.Model):
     community = models.ForeignKey(
         Community,
         on_delete=models.CASCADE,
-        related_name='posts'        
+        related_name='posts',
+        null=True,
+        blank=True  
     )
 
     # image futuramente criar uma tabela imagem e relacionar

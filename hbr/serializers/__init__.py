@@ -1,3 +1,4 @@
 from .user_serializer import UserSerializer
 from .community_serializers import CommunitySerializer
 from .comment_serializers import CommentSerializer
+from .post_serializer import PostSerializer
