@@ -33,8 +33,13 @@ class Post(models.Model):
 
 
     def __str__(self):
+        comunidade = (
+            self.community.name
+            if self.community
+            else "Sem comunidade"
+        )
+
         return (
-            f'Post(título: {self.title}, '
-            f'criador: {self.user.name}, '
-            f'comunidade: {self.community.name})'
+            f'Postagem: {self.title}, '
+            f'comunidade: {comunidade}'
         )
